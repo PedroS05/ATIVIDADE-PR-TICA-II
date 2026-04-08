@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Perfil</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../Meu_Site/css/estilo.css">
+  </head>
+  <body>
+    <div class="container">
+
+      <!-- Cabeçalho / Perfil -->
+      <header>
+        <div class="avatar-placeholder">🤖</div>
+
+        <div class="user-info">
+          <label class="user-name">Tarik Felipe Álvares Pacanhan</label>
+          <label class="user-handle">@pactw.tarik</label>
+        </div>
+
+        <button class="btn-edit" id="botaoEdita">Editar perfil</button>
+      </header>
+
+      <!-- SIDEBAR -->
+      <nav class="sidebar">
+        <a href="#" class="nav-item" title="Perfil">👤</a>
+        <a href="#" class="nav-item" title="Início">🏚️</a>
+        <a href="#" class="nav-item" title="Buscar">🔍</a>
+        <a href="#" class="nav-item" title="Criar">➕</a>
+      </nav>
+
+      <!-- Formulário do post -->
+      <div class="post-form">
+        <label for="postInput">Nova publicação</label>
+        <input type="text" id="postInput" placeholder="No que você está pensando?"/>
+        <div class="form-footer">
+          <button class="btn-post" id="botaoPostar">Postar</button>
+        </div>
+      </div>
+
+      <!-- Feed -->
+      <div class="feed">
+        <span class="feed-title">Publicações</span>
+        <div id="feedLista">
+
+          <!-- Post 1 -->
+          <div class="post-card">
+            <div class="post-autor">
+              <div class="avatar-placeholder">(●'◡'●)</div>
+              <div class="post-info">
+                <div class="post-info-topo">
+                  <label class="user-name">Austin Kleon</label>
+                  <label class="post-time">• há 9 minutos</label>
+                </div>
+                <label class="user-handle">@austin.kleon</label>
+              </div>
+            </div>
+            <div class="post-content">
+              <p>Já leram Roube como um artista?</p>
+            </div>
+            <div class="post-acoes">
+              <p>❤️ Curtidas   🗨️ Comentários</p>
+            </div>
+          </div>
+
+          <!-- Post 2 -->
+          <div class="post-card">
+            <div class="post-autor">
+              <div class="avatar-placeholder">🐥</div>
+              <div class="post-info">
+                <div class="post-info-topo">
+                  <label class="user-name">Humorista</label>
+                  <label class="post-time">• há 15 minutos</label>
+                </div>
+                <label class="user-handle">@humor.123</label>
+              </div>
+            </div>
+            <div class="post-content">
+              <p>Pensando em como resolver essa bagunça</p>
+            </div>
+            <div class="post-acoes">
+              <p>❤️ Curtidas   🗨️ Comentários</p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </body>
+</html>

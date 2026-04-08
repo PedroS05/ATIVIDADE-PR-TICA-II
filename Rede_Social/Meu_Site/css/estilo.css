@@ -1,0 +1,466 @@
+:root {
+  --bg: #0e0e12;
+  --surface: #17171d;
+  --surface2: #1f1f28;
+  --accent: #e8c97e;
+  --accent2: #c47f5a;
+  --text: #f0ede8;
+  --muted: #7c7a85;
+  --border: #2a2a35;
+  --radius: 16px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Helvetica', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(158, 145, 112, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(196, 127, 90, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 620px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+
+/* ── Perfil principal (emoji) ── */
+.avatar-placeholder {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #002aff, #581616);
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+
+.avatar-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* ── INFO DO USUÁRIO ── */
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+}
+
+.user-handle {
+  font-size: 0.875rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ── BOTÃO EDIT ── */
+.btn-edit {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-edit:hover {
+  background: var(--accent);
+  color: var(--bg);
+  transform: scale(1.04);
+}
+
+/* ── FORMULÁRIO DE POST ── */
+.post-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.post-form label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.post-form input[type="text"] {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.post-form input[type="text"]:focus {
+  border-color: var(--accent);
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── BOTÃO POST ── */
+.btn-post {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: var(--bg);
+  border: none;
+  padding: 11px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-post:hover {
+  opacity: 0.88;
+  transform: scale(1.04);
+}
+
+/* ── FEED ── */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feed-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── CARD DE POST ── */
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: border-color 0.2s;
+}
+
+.post-card:hover {
+  border-color: var(--accent);
+  /* Ao passar o mouse, muda o botão */
+}
+
+.post-time {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* ── FEED VAZIO ── */
+.empty-feed {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+}
+
+.post-card {
+  width: 100%;
+  background: linear-gradient(90deg, #776464, #121225);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #2f3336;
+}
+
+/* Conteúdo principal */
+.post-content {
+  width: 70%;
+  display: inline-block;
+  vertical-align: top;
+  margin-left: 15px;
+  color: white;
+}
+
+/* Botão lateral */
+.post-button {
+  width: 15%;
+  display: inline-block;
+  vertical-align: top;
+  text-align: right;
+}
+
+.post-button button {
+  padding: 8px 15px;
+  background: transparent;
+  border: 2px solid #f5c76e;
+  color: #f5c76e;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* CABEÇALHO */
+.post-name {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.post-handle,
+.post-time {
+  color: rgb(170, 170, 170);
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+/* Texto */
+.post-text {
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* Comentário */
+.comment-box {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.comment-name {
+  font-weight: bold;
+}
+
+.comment-handle,
+.comment-time {
+  color: #aaa;
+  margin-left: 6px;
+  font-size: 13px;
+}
+
+.comment-text {
+  margin-top: 5px;
+}
+
+/* ===== RESET & BASE ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #151528;
+  color: #ffffff;
+  font-family: 'Heveltica', sans-serif;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 100vh;
+  background-color: #111111;
+  border-right: 2px solid #f5c76e;
+  ;
+  ;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+
+  z-index: 100;
+}
+
+/* O que tá na lateral */
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.nav-item {
+  font-size: 28px;
+}
+
+.nav-item:hover {
+  background-color: #f5c76e;
+  transform: scale(1.12);
+}
+
+.nav-item:active {
+  transform: scale(0.95);
+}
+
+/* ===== CONTEÚDO PRINCIPAL ===== */
+.main-content {
+  margin-left: 120px;
+  padding: 40px;
+  flex: 1;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f2f5;
+}
+
+.login-card {
+  background: #fff;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.login-card h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.login-card p.subtitulo {
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.login-card label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #333;
+}
+
+.login-card input[type="email"],
+.login-card input[type="password"] {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.login-card input:focus {
+  border-color: #6c63ff;
+  outline: none;
+}
+
+/* ── Mensagem de erro ── */
+.msg-erro {
+  background-color: #fff0f0;
+  border: 1px solid #f5c2c2;
+  color: #c0392b;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+/* ── Botão de entrar ── */
+.btn-entrar {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #6c63ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-entrar:hover {
+  background-color: #574fd6;
+}
+
+.login-card .rodape {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.login-card .rodape a {
+  color: #6c63ff;
+  text-decoration: none;
+  font-weight: 600;
+}
